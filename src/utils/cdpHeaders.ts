@@ -13,8 +13,8 @@ export function getStoredCdpHeaders(overrideName?: string, overrideSecret?: stri
     'Content-Type': 'application/json',
   };
 
-  const name = overrideName !== undefined ? overrideName : (typeof window !== 'undefined' ? sessionStorage.getItem('cdp_key_name') : null);
-  const secret = overrideSecret !== undefined ? overrideSecret : (typeof window !== 'undefined' ? sessionStorage.getItem('cdp_key_secret') : null);
+  const name = overrideName;
+  const secret = overrideSecret;
 
   if (name && name.trim()) {
     try {
