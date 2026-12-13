@@ -36,13 +36,6 @@ export default function HomePage() {
 
   const [rawJsonKey, setRawJsonKey] = useState('');
 
-  useEffect(() => {
-    const storedName = sessionStorage.getItem('cdp_key_name') || '';
-    const storedSecret = sessionStorage.getItem('cdp_key_secret') || '';
-    if (storedName) setKeyName(storedName);
-    if (storedSecret) setKeySecret(storedSecret);
-  }, []);
-
   const handleJsonPaste = (val: string) => {
     setRawJsonKey(val);
     try {
@@ -102,13 +95,6 @@ export default function HomePage() {
 
   const handleSaveKeys = (e: React.FormEvent) => {
     e.preventDefault();
-    if (typeof window !== 'undefined') {
-      if (keyName.trim()) sessionStorage.setItem('cdp_key_name', keyName.trim());
-      else sessionStorage.removeItem('cdp_key_name');
-
-      if (keySecret.trim()) sessionStorage.setItem('cdp_key_secret', keySecret.trim());
-      else sessionStorage.removeItem('cdp_key_secret');
-    }
     setSavedSuccess(true);
     setTimeout(() => setSavedSuccess(false), 2500);
     fetchWallets();
